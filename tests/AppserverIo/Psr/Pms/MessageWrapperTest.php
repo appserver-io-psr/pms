@@ -29,7 +29,7 @@ namespace AppserverIo\Psr\Pms;
  * @link      https://github.com/appserver-io-psr/pms
  * @link      http://www.appserver.io
  */
-class MessageWrapperTest extends \PHPUnit_Framework_TestCase
+class MessageWrapperTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -43,9 +43,9 @@ class MessageWrapperTest extends \PHPUnit_Framework_TestCase
      * Initializes the message wrapper instance we want to test.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->messageWrapper = new MessageWrapper();
     }
@@ -60,7 +60,7 @@ class MessageWrapperTest extends \PHPUnit_Framework_TestCase
 
         // create a mock message instance and mock all methods
         $mockMessage = $this->getMockBuilder('AppserverIo\Psr\Pms\MessageInterface')
-                            ->setMethods(get_class_methods('AppserverIo\Psr\Pms\MessageInterface'))
+                            ->onlyMethods(get_class_methods('AppserverIo\Psr\Pms\MessageInterface'))
                             ->getMock();
 
         // mock the getMessage() method
